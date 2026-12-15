@@ -26,9 +26,11 @@ export interface Project {
   videoUrl?: string;
   externalUrl?: string;
   metrics?: { label: string; value: string }[];
+  /** Set to true to keep a work out of the portfolio without deleting it. */
+  hidden?: boolean;
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "i-love-you",
     title: "I Love You",
@@ -354,6 +356,7 @@ export const projects: Project[] = [
     tools: [],
     videoUrl: "https://www.youtube.com/embed/56QQ0R-zAGQ",
     externalUrl: "https://www.youtube.com/watch?v=56QQ0R-zAGQ",
+    hidden: true,
   },
   {
     slug: "living-boldly-with-queen-martins-06",
@@ -926,3 +929,6 @@ export const projects: Project[] = [
     externalUrl: "https://www.instagram.com/reel/DQuI-6ijOTw/",
   },
 ];
+
+// The list the whole site uses: works marked `hidden: true` above are left out everywhere.
+export const projects: Project[] = allProjects.filter((p) => !p.hidden);
